@@ -82,8 +82,9 @@ proposal, before the trigger.
   in the container, or use `eventName` and `measurementIdOverride`.
 - **For Google Ads**: a Google Ads conversion tag (type `awct`) with the
   conversion id and label read from the action's `send_to`
-  (`search` on `conversion_action` with `conversion_action.tag_snippets`, after
-  `get_resource_metadata` for `conversion_action`). Keys: copy them from an
+  (`search` on `conversion_action` for its `tag_snippets`, after
+  `get_resource_metadata` for `conversion_action`, the way the
+  `gtm-google-tags` skill reads them). Keys: copy them from an
   existing `awct` tag, or use `conversionId` and `conversionLabel`.
 - If Tag Manager refuses a key or a value, report its words and stop. Never guess
   another shape.

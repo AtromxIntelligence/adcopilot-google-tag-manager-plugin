@@ -80,7 +80,7 @@ risks, then tidiness.
   site's consent setup controls it another way, which AdCopilot cannot read.
 - **Unused triggers and variables.** A trigger no tag fires on or blocks with,
   and a user-defined variable no tag, trigger or other variable refers to (a
-  reference reads `{{Variable name}}`), do nothing. Say they can go, and that
+  reference is the variable's name between double curly braces), do nothing. Say they can go, and that
   removing them is the customer's click in Tag Manager: AdCopilot deletes
   nothing.
 - **Drafts and versions.** The tags a workspace lists can include changes nobody

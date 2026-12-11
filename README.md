@@ -95,7 +95,7 @@ To report a security problem, write to support@adcopilot.cloud.
 
 ## Version
 
-**0.1.1 (2026-12-11)** changes nothing you use. The setup command and the skills name the connector instead of giving its address, describe the sign-in steps in words, and treat the connector's first answer as information only. The README says what the skills send the connector.
+**0.1.1 (2026-12-11)** changes nothing you use. The setup command and the skills name the connector instead of giving its address, describe the sign-in steps, the Google Ads fields they read and a Tag Manager variable reference in words, and treat the connector's first answer as information only. The README says what the skills send the connector.
 
 **0.1.0 (2026-11-15, written against AdCopilot v2.46.30)**
 

@@ -43,12 +43,11 @@ memory.
 3. Google Ads, when connected: the account the customer names, or the only one
    `get_org_context` reports that is not a manager account (ask by name if there
    are several). `get_resource_metadata` for `conversion_action`, then `search`
-   on `conversion_action` with `conversion_action.name`,
-   `conversion_action.status`, `conversion_action.type`,
-   `conversion_action.primary_for_goal` and `conversion_action.tag_snippets`, with
-   the condition `conversion_action.status = 'ENABLED'`. A website action's tag
-   snippet holds a `send_to` value: `AW-` and the conversion id, then a slash and
-   the conversion label.
+   on `conversion_action` for its `name`, `status`, `type`, `primary_for_goal`
+   and `tag_snippets`, keeping only the actions whose `status` is `ENABLED`. In
+   the query, write each field with its resource in front, the way the metadata
+   lists it. A website action's tag snippet holds a `send_to` value: `AW-` and
+   the conversion id, then a slash and the conversion label.
 
 ## What to check
 
