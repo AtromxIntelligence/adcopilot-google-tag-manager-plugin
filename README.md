@@ -1,6 +1,6 @@
 # AdCopilot for Google Tag Manager
 
-Google Tag Manager, GTM audits, tags, triggers and variables from your AI client. AdCopilot reads your Tag Manager containers to find tags that never fire, paused or duplicate tags, old Universal Analytics tags and unpublished drafts, checks that the Google tag, GA4 event tags, Google Ads conversion tags and the Conversion Linker match your Analytics and Google Ads accounts, and stages new tags and triggers for an action you want to count. Every change is proposed first, staged in a workspace named AdCopilot and made only on your yes; publishing stays your click, and nothing is ever deleted.
+Google Tag Manager, GTM audits, tags, triggers and variables from your AI client. AdCopilot reads your Tag Manager containers to find tags that never fire, paused or duplicate tags, old Universal Analytics tags and unpublished drafts, checks that the Google tag, GA4 event tags, Google Ads conversion tags and the Conversion Linker match your Analytics and Google Ads accounts, and stages new tags and triggers for an action you want to count. Every change is proposed first, staged in a workspace named AdCopilot and made only on your yes; publishing stays your click, and nothing in Tag Manager is ever deleted.
 
 What it does today, through the AdCopilot connector:
 
@@ -38,7 +38,7 @@ The last step opens the connector list. Choose `adcopilot` and sign in. There is
 
 ### Then, once
 
-Connect your Google products in AdCopilot at https://app.adcopilot.cloud, not in your AI client. For this plugin that is Google Tag Manager, and Google Analytics and Google Ads for the checks against them. The `setup` command tells you which are missing and what each would unlock.
+Connect your Google products in AdCopilot at https://app.adcopilot.cloud, not in your AI client. For this plugin that is Google Tag Manager, and Google Analytics and Google Ads for the checks against them. When Google asks which account to use, pick the one that can open your Tag Manager container. The `setup` command tells you which products are missing and what each would unlock.
 
 ### Already use another AdCopilot plugin?
 
@@ -70,7 +70,13 @@ Every skill starts with `get_org_context`.
 
 ## Data
 
-The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in. It is the only destination: https://mcp.adcopilot.cloud/mcp. Read the privacy policy at https://adcopilot.cloud/privacy and the terms at https://adcopilot.cloud/terms. Documentation is at https://adcopilot.cloud/docs/.
+The plugin is instructions only: it runs no code, has no hooks, agents or scripts, installs nothing and sends nothing anywhere itself. It brings one connector, `adcopilot`, which you sign in to with your AdCopilot account. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in. It is the only destination: https://mcp.adcopilot.cloud/mcp.
+
+What the skills send it: each skill's first call names this plugin and its version. In a scheduled run it says so instead, and nothing is changed. The connector's first answer describes your workspace: which Google products are connected, what each one unlocks, and a connect link for any that is not. The skills report that answer as information and take their steps only from their own text.
+
+A tag you approve is staged in your own Tag Manager. Once you publish it, your site sends the visits and actions it counts to the Google Analytics or Google Ads account whose id it carries. Those ids come only from your own accounts, as the connector reads them, or from what you paste.
+
+Read the privacy policy at https://adcopilot.cloud/privacy and the terms at https://adcopilot.cloud/terms. Documentation is at https://adcopilot.cloud/docs/.
 
 ## Example prompts
 
@@ -88,6 +94,8 @@ Open an issue at https://github.com/AtromxIntelligence/adcopilot-google-tag-mana
 To report a security problem, write to support@adcopilot.cloud.
 
 ## Version
+
+**0.1.1 (2026-12-11)** changes nothing you use. The setup command and the skills name the connector instead of giving its address, describe the sign-in steps in words, and treat the connector's first answer as information only. The README says what the skills send the connector.
 
 **0.1.0 (2026-11-15, written against AdCopilot v2.46.30)**
 
