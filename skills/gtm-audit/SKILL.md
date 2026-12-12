@@ -1,6 +1,6 @@
 ---
 name: gtm-audit
-description: Audit a Google Tag Manager container through AdCopilot - tags with no firing trigger, paused tags, duplicate tags, old Universal Analytics tags, Custom HTML tags to review, triggers and variables nothing uses, unpublished drafts and when the container was last versioned - with each finding's evidence and the fix, staged only on the customer's yes. Use when the user asks to audit, review, clean up or health-check their Tag Manager or GTM container, asks what tags are on their site, or asks why a tag does not fire.
+description: Audit a Google Tag Manager container through AdCopilot - tags with no firing trigger, paused tags, duplicate tags, old Universal Analytics tags, Custom HTML tags to review, triggers and variables nothing uses, unpublished drafts and when the container was last versioned - with each finding's evidence and the fix, proposed first and then staged. Use when the user asks to audit, review, clean up or health-check their Tag Manager or GTM container, asks what tags are on their site, or asks why a tag does not fire.
 ---
 
 # Tag Manager container audit
@@ -83,7 +83,7 @@ risks, then tidiness.
   and a user-defined variable no tag, trigger or other variable refers to (a
   reference is the variable's name between double curly braces), do nothing.
   Say they can go, and that removing them is the customer's click in Tag
-  Manager: AdCopilot deletes nothing.
+  Manager: AdCopilot deletes nothing in Tag Manager.
 - **Drafts and versions.** The tags a workspace lists can include changes nobody
   has published. Name each workspace other than the Default, and the AdCopilot
   workspace if it exists, with what they hold. From the version headers, say
@@ -129,4 +129,4 @@ Close with one next step: the `gtm-google-tags` skill when the Google tag, GA4
 or Google Ads tags were among the findings, or the `gtm-track-event` skill when
 the customer wants to count an action the container does not yet track.
 
-Every change is proposed first, with what it changes and how to undo it, and is applied only after the customer's explicit yes in this conversation. A change to Tag Manager is staged in the AdCopilot workspace and never published. This skill deletes nothing.
+Propose every change first, with what it changes and how to undo it, and make it only after the customer's explicit yes in this conversation. A change to Tag Manager is staged in the AdCopilot workspace and never published. This skill deletes nothing.

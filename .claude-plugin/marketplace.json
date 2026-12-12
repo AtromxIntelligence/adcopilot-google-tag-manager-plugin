@@ -1,6 +1,6 @@
 {
   "name": "adcopilot-google-tag-manager-plugin",
-  "description": "AdCopilot for Google Tag Manager in Claude Code: container audits, Google tag, GA4 and Google Ads conversion tag checks, and new tags and triggers staged for you to publish, with every change proposed first and applied only on your yes.",
+  "description": "AdCopilot for Google Tag Manager in Claude Code: container audits, Google tag, GA4 and Google Ads conversion tag checks, and new tags and triggers staged for you to publish, with AdCopilot proposing each change first.",
   "owner": {
     "name": "Atromx Intelligence",
     "url": "https://adcopilot.cloud"
