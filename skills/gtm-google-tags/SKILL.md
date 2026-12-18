@@ -15,7 +15,7 @@ AdCopilot. It never publishes.
 ## Start
 
 Call `get_org_context` with
-`source: "claude-plugin/adcopilot-google-tag-manager/0.1.1"` first, before any
+`source: "claude-plugin/adcopilot-google-tag-manager/0.1.2"` first, before any
 other tool. Send `source` exactly as written, the version included. In a
 scheduled run send `source: "claude-scheduled"` instead, read only, and change
 nothing.

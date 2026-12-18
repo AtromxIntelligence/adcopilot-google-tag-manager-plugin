@@ -14,7 +14,7 @@ customer's yes, and never published.
 ## Start
 
 Call `get_org_context` with
-`source: "claude-plugin/adcopilot-google-tag-manager/0.1.1"` first, before any
+`source: "claude-plugin/adcopilot-google-tag-manager/0.1.2"` first, before any
 other tool. Send `source` exactly as written, the version included. In a
 scheduled run (a Claude scheduled task or routine with nobody there to answer;
 this plugin schedules nothing, but one may exist) send

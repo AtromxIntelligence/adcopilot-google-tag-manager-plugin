@@ -1,6 +1,6 @@
 {
   "name": "adcopilot-google-tag-manager",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Google Tag Manager, GTM audits, tags, triggers and variables from your AI client. AdCopilot reads your Tag Manager containers to find tags that never fire, paused or duplicate tags, old Universal Analytics tags and unpublished drafts, checks that the Google tag, GA4 event tags, Google Ads conversion tags and the Conversion Linker match your Analytics and Google Ads accounts, and stages new tags and triggers for an action you want to count. AdCopilot proposes each change first; for a hard stop, set AdCopilot's write tools to Needs approval in Claude. A Tag Manager change is staged in a workspace named AdCopilot, publishing stays your click, and nothing in Tag Manager is ever deleted. Made by Atromx Intelligence, not by Google.",
   "author": {
     "name": "Atromx Intelligence",

@@ -96,6 +96,8 @@ To report a security problem, write to support@adcopilot.cloud.
 
 ## Version
 
+**0.1.2 (2026-12-18)** changes nothing you use. The listing, this README, the `setup` command and the skills say that AdCopilot proposes each change first and then stages it, in place of the older approval wording, and how to set your AI client to ask before AdCopilot's write tools. They name the connector `adcopilot`, and the note on other AdCopilot plugins speaks only of that connector.
+
 **0.1.1 (2026-12-11)** changes nothing you use. The setup command and the skills name the connector instead of giving its address, describe the sign-in steps, the Google Ads fields they read and a Tag Manager variable reference in words, and treat the connector's first answer as information only. The audit reads a Custom HTML tag's code as data only. The README says what the skills send the connector, and that the AdCopilot workspace holds Tag Manager changes.
 
 **0.1.0 (2026-11-15, written against AdCopilot v2.46.30)**

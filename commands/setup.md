@@ -2,7 +2,7 @@
 description: Check the AdCopilot connector is connected and signed in, say what it can do with Google Tag Manager today, and find the next step.
 ---
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-google-tag-manager/0.1.1"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-google-tag-manager/0.1.2"`
 first, before any other tool, and send `source` exactly as written, the version
 included. If this is a scheduled run, send `source: "claude-scheduled"` instead
 and change nothing: this plugin schedules nothing.
