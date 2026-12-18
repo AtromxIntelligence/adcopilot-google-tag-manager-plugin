@@ -31,7 +31,7 @@ customer uses before giving these steps.
 
 **One `adcopilot` connector and one AdCopilot account, whichever AdCopilot
 plugins are added.** Every AdCopilot plugin declares the same `adcopilot`
-connector; plugins for other platforms also bring a connector of their own.
+connector, so a client treats them as one connector.
 In Claude Code, the list of MCP servers shows `adcopilot` once, under whichever
 AdCopilot plugin loaded first, and the sign-in belongs to that entry. If Claude
 asks for a sign-in again after an AdCopilot plugin was added or removed, open
