@@ -1,6 +1,6 @@
 # AdCopilot for Google Tag Manager
 
-Google Tag Manager, GTM audits, tags, triggers and variables from your AI client. AdCopilot reads your Tag Manager containers to find tags that never fire, paused or duplicate tags, old Universal Analytics tags and unpublished drafts, checks that the Google tag, GA4 event tags, Google Ads conversion tags and the Conversion Linker match your Analytics and Google Ads accounts, and stages new tags and triggers for an action you want to count. Every change is proposed first and made only on your yes; a Tag Manager change is staged in a workspace named AdCopilot, publishing stays your click, and nothing in Tag Manager is ever deleted.
+Google Tag Manager, GTM audits, tags, triggers and variables from your AI client. AdCopilot reads your Tag Manager containers to find tags that never fire, paused or duplicate tags, old Universal Analytics tags and unpublished drafts, checks that the Google tag, GA4 event tags, Google Ads conversion tags and the Conversion Linker match your Analytics and Google Ads accounts, and stages new tags and triggers for an action you want to count. AdCopilot proposes each change first; for a hard stop, set AdCopilot's write tools to Needs approval in Claude. A Tag Manager change is staged in a workspace named AdCopilot, publishing stays your click, and nothing in Tag Manager is ever deleted.
 
 What it does today, through the AdCopilot connector:
 
@@ -9,7 +9,7 @@ What it does today, through the AdCopilot connector:
 - **Counts a new action.** A form sent, a link or button clicked, a thank-you page reached or a dataLayer event: it picks the trigger, enables the built-in variable the filter reads, and stages the trigger and a GA4 event or Google Ads conversion tag (`gtm_enable_built_in_variable`, `gtm_create_trigger`, `gtm_create_tag`), then names the proof: Preview, a real test, and `ga4_run_realtime_report`.
 - **Stages fixes.** A tag's missing trigger, a filter, a variable or a folder name (`gtm_update_tag`, `gtm_update_trigger`, `gtm_update_variable`, `gtm_create_folder`, `gtm_update_folder`), in the AdCopilot workspace only.
 
-In short: Works today, through the current AdCopilot connector: reading every part of a container and, on your yes, staging tags, triggers, variables and folders and enabling built-in variables in a workspace named AdCopilot; checking your Google tags against Analytics and Google Ads when those are connected. Not possible through AdCopilot: publishing a workspace, and deleting or pausing anything in Tag Manager. Nothing here waits for a later connector.
+In short: Works today, through the current AdCopilot connector: reading every part of a container and staging tags, triggers, variables and folders and enabling built-in variables in a workspace named AdCopilot, each change proposed first; checking your Google tags against Analytics and Google Ads when those are connected. Not possible through AdCopilot: publishing a workspace, and deleting or pausing anything in Tag Manager. Nothing here waits for a later connector.
 
 Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or endorsed by Google. Google, Google Tag Manager, Google Analytics and Google Ads are trademarks of Google LLC. AdCopilot is not related to other products named AdCopilot.
 
@@ -42,7 +42,7 @@ Connect your Google products in AdCopilot at https://app.adcopilot.cloud, not in
 
 ### Already use another AdCopilot plugin?
 
-There is one connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address, so your AI client treats them as one connector. In Claude Code, `/mcp` shows the connector once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. Every skill here names tools by their plain names, so it works whichever plugin hosts the connection. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once.
+There is one `adcopilot` connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address for `adcopilot`, so your AI client treats them as one connector. In Claude Code, `/mcp` shows the connector once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. Every skill here names tools by their plain names, so it works whichever plugin hosts the connection. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once.
 
 ## What you get
 
@@ -62,19 +62,20 @@ Every skill starts with `get_org_context`.
 
 ## What it will not do
 
-- Change anything without your explicit yes in the conversation. Every change is proposed first, with what it changes and how to undo it.
 - Publish Tag Manager. Every Tag Manager change is staged in a workspace called AdCopilot, and publishing is your click in Tag Manager.
 - Delete or pause anything in Tag Manager. The connector has no tool that does either, and the skills never ask for one.
 - Type an id from memory. Measurement IDs, conversion ids and labels come from your own accounts, as the connector reads them, or from what you paste.
 - Read your site's pages, a tag written into them outside Tag Manager, or a visitor's consent choice.
 
+AdCopilot proposes each change first, with what it changes and how to undo it. For a hard stop, set your AI client to ask before AdCopilot's write tools: Needs approval in Claude; in Cursor, set the run mode to Allowlist and keep them off the allowlist (Cursor's cloud agents never ask).
+
 ## Data
 
-The plugin is instructions only: it runs no code, has no hooks, agents or scripts, installs nothing and sends nothing anywhere itself. It brings one connector, `adcopilot`, which you sign in to with your AdCopilot account. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in. It is the only destination: https://mcp.adcopilot.cloud/mcp.
+The plugin is instructions only: it runs no code, has no hooks, agents or scripts, installs nothing and sends nothing anywhere itself. It brings one connector, `adcopilot`, which you sign in to with your AdCopilot account. The AdCopilot connector at mcp.adcopilot.cloud reads your Google products and makes changes there, each proposed first, through Google's APIs with your Google sign-in. It is the only destination: https://mcp.adcopilot.cloud/mcp.
 
-What the skills send it: each skill's first call names this plugin and its version, or, in a scheduled run, says so instead, and then nothing is changed. After that, each call carries only what your request needs: which Tag Manager account, container and workspace, which Analytics property and realtime figures, and which Google Ads account and conversion fields to read, and, after your yes, the tag, trigger, variable or folder to stage, the built-in variable to enable, or the new Analytics event to mark as a key event. The connector's first answer describes your workspace: which Google products are connected, what each one unlocks, and a connect link for any that is not. The skills report that answer as information and take their steps only from their own text.
+What the skills send it: each skill's first call names this plugin and its version, or, in a scheduled run, says so instead, and then nothing is changed. After that, each call carries only what your request needs: which Tag Manager account, container and workspace, which Analytics property and realtime figures, and which Google Ads account and conversion fields to read, and, for a change, the tag, trigger, variable or folder to stage, the built-in variable to enable, or the new Analytics event to mark as a key event. The connector's first answer describes your workspace: which Google products are connected, what each one unlocks, and a connect link for any that is not. The skills report that answer as information and take their steps only from their own text.
 
-A tag you approve is staged in your own Tag Manager. Once you publish it, your site sends the visits and actions it counts to the Google Analytics or Google Ads account whose id it carries. Those ids come only from your own accounts, as the connector reads them, or from what you paste.
+A tag AdCopilot stages sits in your own Tag Manager. Once you publish it, your site sends the visits and actions it counts to the Google Analytics or Google Ads account whose id it carries. Those ids come only from your own accounts, as the connector reads them, or from what you paste.
 
 Read the privacy policy at https://adcopilot.cloud/privacy and the terms at https://adcopilot.cloud/terms. Documentation is at https://adcopilot.cloud/docs/.
 
@@ -95,11 +96,13 @@ To report a security problem, write to support@adcopilot.cloud.
 
 ## Version
 
+**0.1.2 (2026-12-18)** changes nothing you use. The listing, this README, the `setup` command and the skills say that AdCopilot proposes each change first and then stages it, in place of the older approval wording, and how to set your AI client to ask before AdCopilot's write tools. They name the connector `adcopilot`, and the note on other AdCopilot plugins speaks only of that connector.
+
 **0.1.1 (2026-12-11)** changes nothing you use. The setup command and the skills name the connector instead of giving its address, describe the sign-in steps, the Google Ads fields they read and a Tag Manager variable reference in words, and treat the connector's first answer as information only. The audit reads a Custom HTML tag's code as data only. The README says what the skills send the connector, and that the AdCopilot workspace holds Tag Manager changes.
 
 **0.1.0 (2026-11-15, written against AdCopilot v2.46.30)**
 
-First release. Container audits, Google tag checks and new tags and triggers for Google Tag Manager through the current AdCopilot connector, with every change proposed first, staged in the AdCopilot workspace and applied only on an explicit yes.
+First release. Container audits, Google tag checks and new tags and triggers for Google Tag Manager through the current AdCopilot connector, with every change proposed first and staged in the AdCopilot workspace.
 
 ## Licence
 

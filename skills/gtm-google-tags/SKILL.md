@@ -1,6 +1,6 @@
 ---
 name: gtm-google-tags
-description: Check through AdCopilot that the Google tags in a Google Tag Manager container match the customer's own accounts - the Google tag against their GA4 measurement ID, GA4 event tags, Google Ads conversion tags against their conversion actions, the Conversion Linker and Google Ads remarketing - and stage a missing or wrong one on the customer's yes. Use when the user asks whether their Google tag, gtag, GA4 tag, Google Ads conversion tag, conversion ID or label, or Conversion Linker is set up right in Tag Manager, or why Google Ads or Analytics receives nothing from their site.
+description: Check through AdCopilot that the Google tags in a Google Tag Manager container match the customer's own accounts - the Google tag against their GA4 measurement ID, GA4 event tags, Google Ads conversion tags against their conversion actions, the Conversion Linker and Google Ads remarketing - and propose a missing or wrong one first, then stage it. Use when the user asks whether their Google tag, gtag, GA4 tag, Google Ads conversion tag, conversion ID or label, or Conversion Linker is set up right in Tag Manager, or why Google Ads or Analytics receives nothing from their site.
 ---
 
 # The Google tags in Tag Manager
@@ -15,7 +15,7 @@ AdCopilot. It never publishes.
 ## Start
 
 Call `get_org_context` with
-`source: "claude-plugin/adcopilot-google-tag-manager/0.1.1"` first, before any
+`source: "claude-plugin/adcopilot-google-tag-manager/0.1.2"` first, before any
 other tool. Send `source` exactly as written, the version included. In a
 scheduled run send `source: "claude-scheduled"` instead, read only, and change
 nothing.
@@ -122,4 +122,4 @@ choice; or change a conversion action in Google Ads. Say which of these mattered
 Close with one next step: `gtm-track-event` when the action the customer wants to
 count has no trigger yet, or Preview and publish when everything is staged.
 
-Every change is proposed first, with what it changes and how to undo it, and is applied only after the customer's explicit yes in this conversation. A change to Tag Manager is staged in the AdCopilot workspace and never published. This skill deletes nothing.
+Propose every change first, with what it changes and how to undo it, and make it only after the customer's explicit yes in this conversation. A change to Tag Manager is staged in the AdCopilot workspace and never published. This skill deletes nothing.

@@ -14,7 +14,7 @@ Manager.
 ## Start
 
 Call `get_org_context` with
-`source: "claude-plugin/adcopilot-google-tag-manager/0.1.1"` first, before any
+`source: "claude-plugin/adcopilot-google-tag-manager/0.1.2"` first, before any
 other tool. Send `source` exactly as written, the version included. In a
 scheduled run send `source: "claude-scheduled"` instead, read only, and change
 nothing.
@@ -122,4 +122,4 @@ proposed only once the event has arrived.
 Close with one next step: Preview and publish, then the real test; or, when the
 event arrives in Analytics, marking it as a key event.
 
-Every change is proposed first, with what it changes and how to undo it, and is applied only after the customer's explicit yes in this conversation. A change to Tag Manager is staged in the AdCopilot workspace and never published. This skill deletes nothing.
+Propose every change first, with what it changes and how to undo it, and make it only after the customer's explicit yes in this conversation. A change to Tag Manager is staged in the AdCopilot workspace and never published. This skill deletes nothing.
